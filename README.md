@@ -17,6 +17,19 @@ A portfolio project inspired by the rice trading platform of Korea Rice Exchange
 
 ---
 
+## ⏱ 30초 요약 · At a glance
+
+| | |
+|---|---|
+| **무엇을 · What** | 쌀 유통 플랫폼을 모티브로 한 마켓 — LLM 자연어 검색 · 시세 차트와 LLM 시장 리포트 · 상담원 + AI 상담 |
+| **역할 · Role** | 1인 개발 — 기획 · DB 설계 · Express API · React 화면 · LLM 연동 · 배포 |
+| **핵심 · Highlights** | ① LLM 출력을 JSON 스키마로 강제하고 서버에서 다시 검증 ② 숫자는 서버가 계산하고 LLM은 해설만 작성 ③ 상담원이 2분 안에 답하지 않으면 AI가 대신 답변 |
+| **AI 범위 · AI scope** | Google Gemini API 연동 (structured output · few-shot prompt · 출력 검증) — 모델 학습은 하지 않음 · LLM API integration, no model training |
+
+> 시세 데이터는 포트폴리오용 시드 데이터입니다 (60일 · 240건) · Price data is seeded sample data for the portfolio.
+
+---
+
 ## ✨ 주요 기능 · Features
 
 ### 1. 🔎 LLM 자연어 검색 · Natural-language search with an LLM
@@ -82,6 +95,9 @@ router.ts → controllers/*.controller.ts → models/*.service.ts → schema/*.m
 ## 🗂 ER 다이어그램 · Data model
 
 <p align="center"><img src="docs/erd.png" alt="KRE AI Market ER diagram" width="100%" /></p>
+
+MongoDB 5개 컬렉션 · 채팅 세션과 메시지만 서로 참조하고 상품 · 시세 · AI 검색 로그는 독립적으로 저장합니다.<br/>
+5 MongoDB collections · only chat sessions and messages reference each other; products, prices and AI query logs are stored independently.
 
 
 ## 🔌 API
